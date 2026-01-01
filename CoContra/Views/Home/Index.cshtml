@@ -1,4 +1,5 @@
-﻿@{
+﻿@model IEnumerable<Author>
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -6,3 +7,16 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+@foreach (var author in Model)
+{
+    <p>@author.FirstName @author.LastName</p>
+}
+
+<form method="post" asp-action="Index">
+    <label name="FirstName"> First name</label>
+    <input type="text" name="FirstName"/>
+    <label name="LastName"> Last name</label>
+    <input type="text" name="LastName"/>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>

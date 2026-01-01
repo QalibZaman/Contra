@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace CovariantContravariant.Models;
+namespace CoContra.Models;
 
 public class AppUser: IdentityUser
 {

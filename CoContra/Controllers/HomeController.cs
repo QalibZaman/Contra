@@ -4,11 +4,20 @@ using CoContra.Models;
 
 namespace CoContra.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ContraDbContext dbContext) : Controller
 {
     public IActionResult Index()
     {
-        return View();
+        var authors = dbContext.Authors;
+        return View(authors);
+    }
+    [HttpPost]
+    public IActionResult Index(Author author)
+    {
+        if (!ModelState.IsValid) return View();
+        dbContext.Authors.Add(author);
+        dbContext.SaveChanges();
+        return RedirectToAction("Index");
     }
 
     public IActionResult Privacy()
